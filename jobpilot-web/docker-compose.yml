@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  jobpilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - jobpilot_data:/root/.jobpilot
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    restart: unless-stopped
+
+volumes:
+  jobpilot_data:

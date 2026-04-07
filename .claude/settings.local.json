@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:/Users/anees.nassar/Claude/Job Hunter/jobpilot/electron/ipc\")",
+      "Bash(mkdir -p \"C:/Users/anees.nassar/Claude/Job Hunter/jobpilot/src/pages\")",
+      "Bash(mkdir -p \"C:/Users/anees.nassar/Claude/Job Hunter/jobpilot/src/components\")",
+      "Bash(mkdir -p \"C:/Users/anees.nassar/Claude/Job Hunter/jobpilot/src/types\")",
+      "Bash(npm view:*)"
+    ]
+  }
+}

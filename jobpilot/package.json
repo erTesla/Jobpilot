@@ -1,0 +1,78 @@
+{
+  "name": "jobpilot",
+  "version": "1.0.0",
+  "description": "AI-powered desktop job hunting agent",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && electron-builder",
+    "preview": "vite preview",
+    "postinstall": "electron-builder install-app-deps",
+    "rebuild": "electron-rebuild -f -w better-sqlite3"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "better-sqlite3": "^12.8.0",
+    "playwright": "^1.44.0",
+    "pdf-parse": "^1.1.1",
+    "@anthropic-ai/sdk": "^0.82.0",
+    "openai": "^4.52.0",
+    "@google/generative-ai": "^0.14.0",
+    "axios": "^1.7.0",
+    "electron-log": "^5.1.0",
+    "react-router-dom": "^6.24.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "vite": "^5.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.5.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "electron-builder": "^24.13.0",
+    "vite-plugin-electron": "^0.28.4",
+    "vite-plugin-electron-renderer": "^0.14.5",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/better-sqlite3": "^7.6.10",
+    "@types/pdf-parse": "^1.1.4",
+    "@types/node": "^20.0.0",
+    "@electron/rebuild": "^4.0.3"
+  },
+  "build": {
+    "appId": "com.jobpilot.app",
+    "productName": "JobPilot",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "resources/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
